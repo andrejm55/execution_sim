@@ -1,0 +1,25 @@
+[project]
+name = "execution_sim"
+version = "0.1.0"
+description = "Execution cost and slippage modelling playground: impact models + TWAP/VWAP/POV comparison."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name="Andrej M"}]
+license = {file="LICENSE"}
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "matplotlib>=3.7",
+  "tomli>=2.0; python_version<'3.11'",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+  "ruff>=0.4",
+  "ipykernel>=6.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

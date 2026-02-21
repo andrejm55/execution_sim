@@ -1,0 +1,34 @@
+# Default experiment configuration for execution_sim
+# You can edit this file and re-run the notebook or CLI to change behaviour.
+
+[market]
+dt_seconds = 60              # bar size for simulation (60 = 1-minute bars)
+horizon_minutes = 60         # total duration
+s0 = 100.0                   # starting mid price
+annual_vol = 0.20            # annualised volatility for synthetic generator
+spread_bps = 2.0             # quoted bid-ask half-spread in bps on each side (approx)
+avg_bar_volume = 50000       # average volume per bar (shares)
+volume_profile = "u_shape"   # "u_shape" or "flat"
+seed = 7
+
+[order]
+side = "buy"                 # "buy" or "sell"
+quantity = 200000            # total shares
+start_bar = 0                # when the order starts
+end_bar = 60                 # when the order must complete (exclusive)
+
+[impact]
+# Almgren-Chriss inspired linear impact in "bps per (q/V)" style.
+# These parameters are illustrative and meant to be tuned.
+temporary_bps = 12.0         # temporary impact coefficient (bps) per (q/V)
+permanent_bps = 3.0          # permanent impact coefficient (bps) per (q/V)
+noise_bps = 0.5              # execution noise (bps) added to each fill
+
+[strategy.twap]
+# TWAP has no additional parameters.
+
+[strategy.vwap]
+# VWAP uses the known/estimated volume profile.
+
+[strategy.pov]
+participation = 0.10         # trade 10% of market volume each bar, capped by remaining qty

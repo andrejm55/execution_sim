@@ -1,0 +1,49 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+
+# Logs / outputs
+outputs/
+*.log
+
+# pytest
+.pytest_cache/
+
+# csv results
+results/*.csv
+
+# Python tool caches
+.ruff_cache/
+.mypy_cache/
+.pytype/
+.pyre/
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# IDE/editor
+.vscode/
+.idea/
+
+# Local test/debug
+*.tmp
+*.swp
